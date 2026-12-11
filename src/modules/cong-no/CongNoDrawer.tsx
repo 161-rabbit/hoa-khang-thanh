@@ -268,6 +268,8 @@ export function CongNoDrawer({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    // Chế độ xem chỉ được chuyển sang sửa, tuyệt đối không được lưu dữ liệu.
+    if (mode === 'view') return;
     const numAmount = Number(amount) || 0;
     const numRemainingDebt = Number(remainingDebt) || 0;
 
@@ -362,7 +364,11 @@ export function CongNoDrawer({
               </Button>
               <Button
                 type="button"
-                onClick={() => setMode('edit')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setMode('edit');
+                }}
                 className="gap-1.5"
               >
                 <Edit size={14} /> Chuyển sang chỉnh sửa
