@@ -1,6 +1,7 @@
 import { History } from 'lucide-react';
 import { ModuleHistory } from '@/components/data/ModuleHistory';
 import { useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   AlertTriangle,
   Calendar,
@@ -58,6 +59,7 @@ const INITIAL_COLUMNS: ColumnDef[] = [
 ];
 
 export default function NPPPage() {
+  const navigate = useNavigate();
   const perms = useUserPermissions('npp');
   const { distributors, deleteDistributor } = useDistributorStore();
   const { orders } = useOrderStore();
@@ -711,9 +713,9 @@ export default function NPPPage() {
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => handleView(row)}
+              onClick={() => navigate(`/cong-no?nppId=${encodeURIComponent(row.id)}`)}
               className="p-1 rounded text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
-              title="Xem chi tiết"
+              title="Xem công nợ NPP"
             >
               <Eye size={14} />
             </button>

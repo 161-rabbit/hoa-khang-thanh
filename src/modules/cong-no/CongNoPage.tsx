@@ -1,6 +1,7 @@
 import { History } from 'lucide-react';
 import { ModuleHistory } from '@/components/data/ModuleHistory';
 import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   ArrowDownLeft,
   ArrowUpRight,
@@ -80,6 +81,8 @@ const NCC_COLUMNS: ColumnDef[] = [
 
 export default function CongNoPage() {
   const perms = useUserPermissions('congNoNPP');
+  const [searchParams] = useSearchParams();
+  const nppParam = searchParams.get('nppId');
   // Dòng ảo từ Đơn hàng / Đơn nhập NCC + dòng nhập tay đã lưu
   const records = useAllDebtRecords();
   const { records: manualRecords, deleteRecord } = useDebtStore();
@@ -104,7 +107,7 @@ export default function CongNoPage() {
   const [endDate, setEndDate] = useState(() => weekRange().end);
 
   // Partner Filter
-  const [selectedPartnerId, setSelectedPartnerId] = useState<string>('all');
+  const [selectedPartnerId, setSelectedPartnerId] = useState<string>(nppParam || 'all');
 
   // Entry Type Filter: 'daily' (default) | 'order' | 'all'
   const [entryTypeFilter, setEntryTypeFilter] = useState<'all' | 'daily' | 'order'>('daily');
