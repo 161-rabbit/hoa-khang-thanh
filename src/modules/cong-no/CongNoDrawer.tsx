@@ -194,7 +194,9 @@ export function CongNoDrawer({
         setRemainingDebt(0);
       }
     }
-  }, [record, initialMode, defaultPartnerType, defaultPartnerId, defaultTxnType, isOpen, distributors, suppliers]);
+  // Chỉ khởi tạo lại khi đổi bản ghi hoặc mở drawer; không reset khi danh sách NCC
+  // đồng bộ lại trong lúc người dùng đang chuyển sang chế độ chỉnh sửa.
+  }, [record?.id, initialMode, defaultPartnerType, defaultPartnerId, defaultTxnType, isOpen]);
 
   const handlePartnerChange = (newPartnerId: string) => {
     setPartnerId(newPartnerId);
