@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   Clock,
   Coins,
+  Eye,
   List,
   MapPin,
   Plus,
@@ -708,6 +709,14 @@ export default function NPPPage() {
       case 'actions':
         return (
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => handleView(row)}
+              className="p-1 rounded text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
+              title="Xem chi tiết"
+            >
+              <Eye size={14} />
+            </button>
             {perms.edit && (
               <button
                 type="button"
